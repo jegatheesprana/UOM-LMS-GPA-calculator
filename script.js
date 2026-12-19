@@ -38,6 +38,13 @@ function get_gpa(grade) {
     return [gpa, gpa2]
 }
 
+function normalize_grade(rawGrade) {
+    return rawGrade
+        .trim()
+        .replace(/\s*\(Provisional\)\s*$/i, '')
+        .trim()
+}
+
 function calc_final_gpa(results) {
     const arr = Object.values(results).reduce((acc, cur) => {
         return [acc[0] + cur[0], acc[1] + (cur[0] * cur[1]), acc[2] + (cur[0] * cur[2])]
@@ -64,7 +71,7 @@ function calc() {
     tableEle.children[0].childNodes.forEach(tr => {
         if (tr.childNodes.length === 5) {
             const sub = tr.childNodes.item(0).innerText
-            const grade = tr.childNodes.item(2).innerText
+            const grade = normalize_grade(tr.childNodes.item(2).innerText)
             const credits = Number(tr.childNodes.item(3).innerText) || 0
             if (grade !== "Pending" && credits) {
                 const gpas = get_gpa(grade)
